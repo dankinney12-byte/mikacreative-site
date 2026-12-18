@@ -4,6 +4,29 @@
 [functions]
   directory = "netlify/functions"
 
+# Grow with Joy moved to growwithjoychallenge.com for Round 2. The Round 1 sales
+# page that lived here is stale, so the home page sends people to the new site.
+# Only "/" is forced: files that emails and Discord still link to (/files/*,
+# /mika-kickoff-prep.html, /terms) keep working, and the catch-all only fires
+# for paths that do not exist here. 302 (not 301) so browsers do not cache it
+# forever if mikacreative.co comes back as its own site.
+[[redirects]]
+  from = "/"
+  to = "https://growwithjoychallenge.com/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "https://growwithjoychallenge.com/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://growwithjoychallenge.com/"
+  status = 302
+
 # js/css URLs are stable but content changes on every deploy — without a
 # hash in the filename, "immutable" would lock browsers to a stale bundle
 # until the cache expires. Force revalidation; ETag handles 304s cheaply.
